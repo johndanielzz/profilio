@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyberpunk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Okoye | Web & AI Developer</title>
+    <meta name="description"
+        content="John Okoye - Expert Web Developer & AI Specialist building cutting-edge digital solutions">
+    <meta name="keywords" content="John Okoye, Web Developer, AI Developer, Full-Stack, JavaScript, Python, React">
+    <meta name="author" content="John Okoye">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0a0a14">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-particle"></div>
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="loading-text" id="loadingText">INITIALIZING SYSTEM...</div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+            <div class="loading-stats">
+                <div class="stat">
+                    <span class="stat-label">QUANTUM CORE</span>
+                    <span class="stat-value">ACTIVE</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">NEURAL NET</span>
+                    <span class="stat-value">SYNCING</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="background-effects">
+        <canvas id="quantumCanvas"></canvas>
+        <div class="grid-lines"></div>
+        <div class="floating-particles"></div>
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant" id="aiAssistant">
+        <div class="assistant-container">
+            <div class="assistant-avatar">
+                <i class="fas fa-robot"></i>
+                <div class="avatar-glow"></div>
+            </div>
+            <div class="assistant-chat">
+                <div class="chat-message assistant">
+                    <p>Hello! I'm your AI assistant. How can I help you explore John's portfolio?</p>
+                </div>
+            </div>
+            <div class="assistant-controls">
+                <button class="assistant-btn" id="assistantVoice">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button class="assistant-btn" id="assistantToggle">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Code Terminal -->
+    <div class="code-terminal" id="codeTerminal">
+        <div class="terminal-header">
+            <div class="terminal-title">
+                <i class="fas fa-terminal"></i>
+                <span>JOHN_OKOYE_PORTFOLIO</span>
+            </div>
+            <div class="terminal-controls">
+                <button class="term-btn" id="termMinimize">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="term-btn" id="termClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="terminal-body">
+            <div class="terminal-output" id="terminalOutput">
+                <div class="output-line">> Initializing John Okoye's Portfolio...</div>
+                <div class="output-line">> Loading: Quantum Core v2.0</div>
+                <div class="output-line">> Status: All systems operational</div>
+                <div class="output-line">> Type 'help' for available commands</div>
+            </div>
+            <div class="terminal-input">
+                <span class="prompt">$></span>
+                <input type="text" class="command-input" id="commandInput" placeholder="Enter command...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="portfolio-container">
+        <!-- Navigation -->
+        <nav class="quantum-nav" id="quantumNav">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <div class="logo-particle"></div>
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">JOHN</span>
+                    <span class="logo-accent">OKOYE</span>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" data-nav="home">
+                    <i class="fas fa-home"></i>
+                    <span>HOME</span>
+                </a>
+                <a href="#about" class="nav-link" data-nav="about">
+                    <i class="fas fa-user"></i>
+                    <span>ABOUT</span>
+                </a>
+                <a href="#skills" class="nav-link" data-nav="skills">
+                    <i class="fas fa-brain"></i>
+                    <span>SKILLS</span>
+                </a>
+                <a href="#experience" class="nav-link" data-nav="experience">
+                    <i class="fas fa-briefcase"></i>
+                    <span>EXPERIENCE</span>
+                </a>
+                <a href="#projects" class="nav-link" data-nav="projects">
+                    <i class="fas fa-code-branch"></i>
+                    <span>PROJECTS</span>
+                </a>
+                <a href="#contact" class="nav-link" data-nav="contact">
+                    <i class="fas fa-envelope"></i>
+                    <span>CONTACT</span>
+                </a>
+            </div>
+
+            <div class="nav-controls">
+                <button class="control-btn" id="themeToggle">
+                    <i class="fas fa-palette"></i>
+                </button>
+                <button class="control-btn" id="terminalToggle">
+                    <i class="fas fa-terminal"></i>
+                </button>
+                <button class="control-btn" id="assistantOpen">
+                    <i class="fas fa-robot"></i>
+                </button>
+                <button class="control-btn" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section id="home" class="hero-section">
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="hero-badges">
+                            <span class="badge web-dev">
+                                <i class="fas fa-code"></i>
+                                WEB DEVELOPER
+                            </span>
+                            <span class="badge ai-dev">
+                                <i class="fas fa-brain"></i>
+                                AI SPECIALIST
+                            </span>
+                            <span class="badge fullstack">
+                                <i class="fas fa-layer-group"></i>
+                                FULL-STACK
+                            </span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            <span class="title-line">HI, I'M</span>
+                            <span class="title-line gradient-text" id="dynamicName">JOHN OKOYE</span>
+                            <span class="title-line" id="dynamicTitle"></span>
+                        </h1>
+
+                        <p class="hero-description">
+                            I build <span class="highlight">intelligent web applications</span> that combine
+                            cutting-edge design with artificial intelligence.
+                            With <span class="counter" data-count="2">0</span>+ years of experience, I transform ideas
+                            into digital reality.
+                        </p>
+
+                        <div class="hero-actions">
+                            <button class="action-btn primary" id="viewProjectsBtn">
+                                <i class="fas fa-rocket"></i>
+                                VIEW PROJECTS
+                            </button>
+                            <button class="action-btn secondary" id="contactBtn">
+                                <i class="fas fa-paper-plane"></i>
+                                CONTACT ME
+                            </button>
+                            <button class="action-btn outline" id="resumeBtn">
+                                <i class="fas fa-download"></i>
+                                DOWNLOAD RESUME
+                            </button>
+                        </div>
+
+                        <div class="hero-stats">
+                            <div class="stat-card">
+                                <div class="stat-value" data-value="16">0</div>
+                                <div class="stat-label">PROJECTS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" data-value="5">0</div>
+                                <div class="stat-label">CLIENTS</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" data-value="10">0</div>
+                                <div class="stat-label">SATISFACTION</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="profile-hologram">
+                            <div class="hologram-container">
+                                <div class="hologram-base"></div>
+                                <div class="hologram-glow"></div>
+                                <div class="profile-image">
+                                    <img src="johns.png" alt="John Okoye" onerror="this.style.display='none'">
+                                </div>
+                                <div class="hologram-ring ring-1"></div>
+                                <div class="hologram-ring ring-2"></div>
+                                <div class="hologram-ring ring-3"></div>
+                            </div>
+                        </div>
+
+                        <div class="tech-icons">
+                            <div class="tech-icon" data-tooltip="React">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <div class="tech-icon" data-tooltip="Node.js">
+                                <i class="fab fa-node-js"></i>
+                            </div>
+                            <div class="tech-icon" data-tooltip="Python">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <div class="tech-icon" data-tooltip="AI">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="tech-icon" data-tooltip="JavaScript">
+                                <i class="fab fa-js"></i>
+                            </div>
+                            <div class="tech-icon" data-tooltip="Cloud">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-indicator">
+                    <div class="scroll-line"></div>
+                    <span>SCROLL TO EXPLORE</span>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="about-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-glow">ABOUT</span>
+                        <span class="title-main">ME</span>
+                    </h2>
+                    <p class="section-subtitle">The developer behind the code</p>
+                </div>
+
+                <div class="about-container">
+                    <div class="about-card">
+                        <div class="about-image">
+                            <div class="image-frame">
+                                <img src="john.jpg" alt="John Okoye"
+                                    onerror="this.src='./assets/profile-placeholder.png'">
+                            </div>
+                            <div class="image-glow"></div>
+                        </div>
+
+                        <div class="about-info">
+                            <h3>John Okoye</h3>
+                            <p class="title">Web & AI Developer</p>
+
+                            <div class="about-details">
+                                <div class="detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Gambia • Available Worldwide</span>
+                                </div>
+                                <div class="detail">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span>2+ Years Experience</span>
+                                </div>
+                                <div class="detail">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Computer Science</span>
+                                </div>
+                            </div>
+
+                            <div class="about-status">
+                                <span class="status-dot active"></span>
+                                <span class="status-text">Available for projects</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <div class="bio-section">
+                            <h3><i class="fas fa-user-astronaut"></i> My Journey</h3>
+                            <p>Hello! I'm John Okoye, a passionate web developer and AI specialist with over 2 years of
+                                experience in creating digital solutions that make an impact.</p>
+                            <p>My journey began with a curiosity about how websites work, which evolved into a deep
+                                passion for building intelligent applications that solve real-world problems.</p>
+                            <p>I specialize in full-stack development with modern JavaScript frameworks, while also
+                                exploring the exciting world of artificial intelligence and machine learning.</p>
+                        </div>
+
+                        <div class="values-section">
+                            <h3><i class="fas fa-star"></i> Core Values</h3>
+                            <div class="values-grid">
+                                <div class="value-card">
+                                    <i class="fas fa-bolt"></i>
+                                    <h4>Performance</h4>
+                                    <p>Building fast, efficient applications</p>
+                                </div>
+                                <div class="value-card">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <h4>Innovation</h4>
+                                    <p>Always exploring new technologies</p>
+                                </div>
+                                <div class="value-card">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <h4>Quality</h4>
+                                    <p>Clean, maintainable code</p>
+                                </div>
+                                <div class="value-card">
+                                    <i class="fas fa-hands-helping"></i>
+                                    <h4>Collaboration</h4>
+                                    <p>Working together for success</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="skills-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-main">SKILLS</span>
+                        <span class="title-glow">CODING</span>
+                    </h2>
+                    <p class="section-subtitle">Technologies I master</p>
+                </div>
+
+                <div class="skills-container">
+                    <div class="skills-category">
+                        <h3><i class="fas fa-code"></i> Frontend</h3>
+                        <div class="skills-list">
+                            <div class="skill-item" data-level="95">
+                                <span class="skill-name">React.js</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="skill-item" data-level="90">
+                                <span class="skill-name">Vue.js</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-item" data-level="92">
+                                <span class="skill-name">TypeScript</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-item" data-level="88">
+                                <span class="skill-name">Next.js</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-category">
+                        <h3><i class="fas fa-server"></i> Backend</h3>
+                        <div class="skills-list">
+                            <div class="skill-item" data-level="90">
+                                <span class="skill-name">Node.js</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-item" data-level="85">
+                                <span class="skill-name">Python</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-item" data-level="82">
+                                <span class="skill-name">Express.js</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">82%</span>
+                            </div>
+                            <div class="skill-item" data-level="80">
+                                <span class="skill-name">MongoDB</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-category">
+                        <h3><i class="fas fa-brain"></i> AI & ML</h3>
+                        <div class="skills-list">
+                            <div class="skill-item" data-level="75">
+                                <span class="skill-name">TensorFlow</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-item" data-level="70">
+                                <span class="skill-name">PyTorch</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-item" data-level="68">
+                                <span class="skill-name">OpenAI API</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">68%</span>
+                            </div>
+                            <div class="skill-item" data-level="65">
+                                <span class="skill-name">Computer Vision</span>
+                                <div class="skill-bar">
+                                    <div class="skill-level"></div>
+                                </div>
+                                <span class="skill-percent">65%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-visual">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="experience-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-main">WORK</span>
+                        <span class="title-glow">EXPERIENCE</span>
+                    </h2>
+                    <p class="section-subtitle">My professional journey</p>
+                </div>
+
+                <div class="experience-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3>Senior Full-Stack Developer</h3>
+                                <span class="timeline-date">2023 - Present</span>
+                            </div>
+                            <div class="timeline-company">
+                                <span class="company-name">TechInnovate Solutions</span>
+                                <span class="company-location">Remote</span>
+                            </div>
+                            <p class="timeline-description">
+                                Leading development of AI-powered web applications using React, Node.js, and machine
+                                learning models.
+                                Architected scalable solutions serving 100K+ users, improving performance by 40%.
+                            </p>
+                            <div class="timeline-tech">
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>Python</span>
+                                <span>AWS</span>
+                                <span>TensorFlow</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3>AI/ML Engineer</h3>
+                                <span class="timeline-date">2022 - 2023</span>
+                            </div>
+                            <div class="timeline-company">
+                                <span class="company-name">DataFlow Analytics</span>
+                                <span class="company-location">New York, USA</span>
+                            </div>
+                            <p class="timeline-description">
+                                Developed machine learning models for predictive analytics and natural language
+                                processing.
+                                Built real-time data processing pipelines handling millions of data points daily.
+                            </p>
+                            <div class="timeline-tech">
+                                <span>Python</span>
+                                <span>PyTorch</span>
+                                <span>Kafka</span>
+                                <span>Docker</span>
+                                <span>PostgreSQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3>Frontend Developer</h3>
+                                <span class="timeline-date">2021 - 2022</span>
+                            </div>
+                            <div class="timeline-company">
+                                <span class="company-name">MobileFirst Apps</span>
+                                <span class="company-location">San Francisco, USA</span>
+                            </div>
+                            <p class="timeline-description">
+                                Created responsive web applications and mobile-first designs. Collaborated with UX/UI
+                                designers
+                                to implement pixel-perfect interfaces and optimize user experience across all devices.
+                            </p>
+                            <div class="timeline-tech">
+                                <span>Vue.js</span>
+                                <span>TypeScript</span>
+                                <span>Sass</span>
+                                <span>Figma</span>
+                                <span>Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <h3>Junior Developer</h3>
+                                <span class="timeline-date">2020 - 2021</span>
+                            </div>
+                            <div class="timeline-company">
+                                <span class="company-name">StartupXYZ</span>
+                                <span class="company-location">London, UK</span>
+                            </div>
+                            <p class="timeline-description">
+                                Started my professional journey building web applications and learning modern
+                                development practices.
+                                Contributed to both frontend and backend development, focusing on performance
+                                optimization and user experience.
+                            </p>
+                            <div class="timeline-tech">
+                                <span>JavaScript</span>
+                                <span>React</span>
+                                <span>Express.js</span>
+                                <span>MongoDB</span>
+                                <span>Git</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="projects-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-glow">PROJECT</span>
+                        <span class="title-main">SHOWCASE</span>
+                    </h2>
+                    <p class="section-subtitle">My recent work</p>
+                </div>
+
+                <div class="project-filters">
+                    <button class="filter-btn active" data-filter="all">ALL</button>
+                    <button class="filter-btn" data-filter="web">WEB</button>
+                    <button class="filter-btn" data-filter="ai">AI/ML</button>
+                    <button class="filter-btn" data-filter="mobile">MOBILE</button>
+                    <button class="filter-btn" data-filter="fullstack">FULL-STACK</button>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Projects will be loaded here -->
+                </div>
+
+                <div class="load-more">
+                    <button id="loadMoreBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        LOAD MORE PROJECTS
+                    </button>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-main">GET IN</span>
+                        <span class="title-glow">TOUCH</span>
+                    </h2>
+                    <p class="section-subtitle">Let's work together</p>
+                </div>
+
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Email</h4>
+                                <p>johndaniel22224@gmail.com</p>
+                                <a href="mailto:johndaniel22224@gmail.com" class="info-link">Send Message</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Phone</h4>
+                                <p>+220 6785316</p>
+                                <a href="tel:+2206785316" class="info-link">Call Now</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Location</h4>
+                                <p>Gambia</p>
+                                <p class="info-note">Available for remote work</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <h4>Connect</h4>
+                            <div class="social-icons">
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <i class="fab fa-discord"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3>Send Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" placeholder="Your Name" required>
+                                <div class="input-glow"></div>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Your Email" required>
+                                <div class="input-glow"></div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" placeholder="Subject" required>
+                                <div class="input-glow"></div>
+                            </div>
+                            <div class="form-group">
+                                <textarea placeholder="Your Message" rows="5" required></textarea>
+                                <div class="input-glow"></div>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                SEND MESSAGE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="quantum-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <i class="fas fa-code"></i>
+                        <span>JOHN OKOYE</span>
+                    </div>
+                    <p class="footer-tagline">Web Developer & AI Specialist</p>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 John Okoye. All rights reserved.</p>
+                <p>Built with <i class="fas fa-heart"></i> and modern web technologies</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <span class="notification-text"></span>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="./js/main.js" type="module"></script>
+    <script src="./js/quantum.js" type="module"></script>
+    <script src="./js/neural.js" type="module"></script>
+    <script src="./js/voice.js" type="module"></script>
+    <script src="./js/projects.js" type="module"></script>
+    <script src="./js/animations.js" type="module"></script>
+    <script src="./js/terminal.js" type="module"></script>
+    <script src="./js/threejs-scene.js" type="module"></script>
+    <script src="./js/theme.js" type="module"></script>
+</body>
+
+</html>
