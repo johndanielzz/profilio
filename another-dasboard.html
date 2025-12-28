@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyberpunk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Okoye John | Full-Stack Developer & AI Solutions Architect</title>
+
+    <!-- Enhanced Meta Tags -->
+    <meta name="description"
+        content="Elite full-stack developer, AI architect, and quantum computing specialist with 8+ years building cutting-edge digital experiences.">
+    <meta name="keywords" content="AI Developer, Quantum Computing, Blockchain, Full-Stack, Web3, ML Engineer">
+    <meta name="author" content="Okoye John">
+    <meta property="og:title" content="Okoye John | Future-Ready Developer">
+    <meta property="og:image" content="john.jpg">
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0a0a14">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Performance Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 3D Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Particle.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Inline Critical CSS -->
+    <style>
+        :root {
+            --primary: #00f5ff;
+            --secondary: #9d00ff;
+            --accent: #ff00ff;
+            --dark: #050510;
+            --light: #f0f0ff;
+            --neon-glow: 0 0 15px var(--primary);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-logo {
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Quantum Grid Background */
+        .quantum-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, var(--dark) 21px, transparent 1%) center,
+                linear-gradient(var(--dark) 21px, transparent 1%) center,
+                rgba(0, 245, 255, 0.1);
+            background-size: 22px 22px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(5, 5, 16, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 3s infinite alternate;
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(240, 240, 255, 0.8);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .tech-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .tech-tag:hover {
+            background: rgba(0, 245, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 3D Avatar Container */
+        .avatar-container {
+            position: relative;
+            height: 500px;
+        }
+
+        .avatar-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent)) border-box;
+            -webkit-mask:
+                linear-gradient(#fff 0 0) padding-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .avatar-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 4rem 0;
+            border-top: 1px solid rgba(0, 245, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(240, 240, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-badge {
+            padding: 0.25rem 0.75rem;
+            background: rgba(0, 245, 255, 0.1);
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 5px;
+            color: var(--light);
+            font-family: 'Space Grotesk', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .form-input::placeholder {
+            color: rgba(240, 240, 255, 0.5);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .avatar-container {
+                height: 400px;
+            }
+
+            .avatar-frame {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+        .ai-assistant {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .ai-assistant:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-atom"></i>
+            </div>
+            <div class="loading-text" style="color: #00f5ff; margin-top: 1rem;">
+                Loading Quantum Interface...
+            </div>
+        </div>
+    </div>
+
+    <div class="quantum-grid"></div>
+
+    <div id="particles-js"></div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">OKOYE_JOHN</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">HOME</a></li>
+                <li><a href="#about" class="nav-link">ABOUT</a></li>
+                <li><a href="#expertise" class="nav-link">EXPERTISE</a></li>
+                <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+                <li><a href="#contact" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text" data-aos="fade-right">
+                <div class="floating-elements">
+                    <div class="floating-element" style="top: 10%; left: 10%;"></div>
+                    <div class="floating-element" style="top: 30%; right: 20%;"></div>
+                    <div class="floating-element" style="bottom: 20%; left: 30%;"></div>
+                </div>
+
+                <h1>
+                    Building The Future With
+                    <span class="gradient-text">AI & Quantum Code</span>
+                </h1>
+
+                <p>
+                    I specialize in creating cutting-edge digital experiences that blend
+                    artificial intelligence, quantum computing, and blockchain technology
+                    to solve complex problems.
+                </p>
+
+                <div class="tech-stack">
+                    <span class="tech-tag">Machine Learning</span>
+                    <span class="tech-tag">Blockchain</span>
+                    <span class="tech-tag">Quantum Computing</span>
+                    <span class="tech-tag">Web3</span>
+                    <span class="tech-tag">Cloud Architecture</span>
+                    <span class="tech-tag">AR/VR</span>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <a href="#projects" class="btn">
+                        <i class="fas fa-rocket"></i> View Projects
+                    </a>
+                    <a href="#contact" class="btn" style="background: transparent; border: 2px solid var(--primary);">
+                        <i class="fas fa-comment"></i> Contact Me
+                    </a>
+                </div>
+            </div>
+
+            <div class="avatar-container" data-aos="fade-left">
+                <div class="avatar-frame">
+                    
+                    <img src="john.jpg" alt="Okoye John" class="avatar-image" id="avatarImage">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stat-item">
+                <span class="stat-number" id="projectsCount">0</span>
+                <span class="stat-label">Projects Delivered</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="yearsExperience">0</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="clientsCount">0</span>
+                <span class="stat-label">Happy Clients</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="awardsCount">0</span>
+                <span class="stat-label">Awards Won</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;" data-aos="fade-up">
+                About <span class="gradient-text">The Architect</span>
+            </h2>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;" data-aos="fade-up">
+                    With over 8 years of experience in full-stack development and AI architecture,
+                    I've dedicated my career to pushing the boundaries of what's possible with technology.
+                    My expertise spans across quantum computing algorithms, neural network design,
+                    and decentralized application architecture.
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;"
+                    data-aos="fade-up">
+                    <div style="background: rgba(0, 245, 255, 0.1); padding: 1.5rem; border-radius: 10px;">
+                        <i class="fas fa-brain"
+                            style="color: var(--primary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3 style="margin-bottom: 0.5rem;">AI Research</h3>
+                        <p style="color: rgba(240, 240, 255, 0.8);">Advanced ML models & neural networks</p>
+                    </div>
+                    <div style="background: rgba(0, 245, 255, 0.1); padding: 1.5rem; border-radius: 10px;">
+                        <i class="fas fa-link" style="color: var(--primary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3 style="margin-bottom: 0.5rem;">Blockchain</h3>
+                        <p style="color: rgba(240, 240, 255, 0.8);">Smart contracts & Web3 solutions</p>
+                    </div>
+                    <div style="background: rgba(0, 245, 255, 0.1); padding: 1.5rem; border-radius: 10px;">
+                        <i class="fas fa-atom" style="color: var(--primary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3 style="margin-bottom: 0.5rem;">Quantum Tech</h3>
+                        <p style="color: rgba(240, 240, 255, 0.8);">Quantum algorithms & cryptography</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;" data-aos="fade-up">
+                Featured <span class="gradient-text">Projects</span>
+            </h2>
+
+            <div class="projects-grid">
+                
+                <div class="project-card" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Quantum AI Platform" class="project-image">
+                    <div class="project-content">
+                        <h3 style="margin-bottom: 1rem;">Quantum AI Platform</h3>
+                        <p>A quantum-enhanced machine learning platform for complex data analysis.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">Qiskit</span>
+                            <span class="tech-badge">TensorFlow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Blockchain Voting System" class="project-image">
+                    <div class="project-content">
+                        <h3 style="margin-bottom: 1rem;">Blockchain Voting System</h3>
+                        <p>Secure, transparent voting system built on Ethereum blockchain.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Solidity</span>
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">Web3.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="AR Neural Interface" class="project-image">
+                    <div class="project-content">
+                        <h3 style="margin-bottom: 1rem;">AR Neural Interface</h3>
+                        <p>Augmented Reality interface for neural network visualization.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge">Unity</span>
+                            <span class="tech-badge">C#</span>
+                            <span class="tech-badge">ARCore</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;" data-aos="fade-up">
+                Get In <span class="gradient-text">Touch</span>
+            </h2>
+
+            <div class="contact-form" data-aos="fade-up">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input" placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 3rem 0; border-top: 1px solid rgba(0, 245, 255, 0.2);">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">OKOYE_JOHN</div>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#" style="color: var(--light); font-size: 1.5rem;">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" style="color: var(--light); font-size: 1.5rem;">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" style="color: var(--light); font-size: 1.5rem;">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; color: rgba(240, 240, 255, 0.6);">
+                © 2024 Okoye John. All rights reserved. | Built with quantum code
+            </p>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-palette"></i>
+    </button>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant" id="aiAssistant">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Animated Counter
+        function animateCounter(elementId, finalValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const start = 0;
+            const increment = finalValue / (duration / 16);
+            let current = start;
+
+            function update() {
+                current += increment;
+                if (current < finalValue) {
+                    element.textContent = Math.floor(current);
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = finalValue;
+                }
+            }
+
+            update();
+        }
+
+        // Initialize counters when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        animateCounter('projectsCount', 143);
+                        animateCounter('yearsExperience', 8);
+                        animateCounter('clientsCount', 42);
+                        animateCounter('awardsCount', 10);
+                    }, 500);
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stats'));
+
+        // Particles.js Configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#00f5ff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#9d00ff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'cyberpunk' ? 'light' : 'cyberpunk';
+
+            document.documentElement.setAttribute('data-theme', newTheme);
+
+            if (newTheme === 'light') {
+                document.documentElement.style.setProperty('--dark', '#f0f0ff');
+                document.documentElement.style.setProperty('--light', '#050510');
+            } else {
+                document.documentElement.style.setProperty('--dark', '#050510');
+                document.documentElement.style.setProperty('--light', '#f0f0ff');
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // AI Assistant
+        const aiAssistant = document.getElementById('aiAssistant');
+        aiAssistant.addEventListener('click', () => {
+            const messages = [
+                "Hello! I'm your AI assistant.",
+                "I can help you navigate this portfolio.",
+                "Feel free to ask me anything about John's work!",
+                "Current projects include quantum computing research.",
+                "Would you like to see some demos?"
+            ];
+
+            alert(messages[Math.floor(Math.random() * messages.length)]);
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Message sent successfully! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Avatar Hover Effect
+        const avatar = document.getElementById('avatarImage');
+        avatar.addEventListener('mouseenter', () => {
+            avatar.style.transform = 'scale(1.1) rotate(5deg)';
+        });
+
+        avatar.addEventListener('mouseleave', () => {
+            avatar.style.transform = 'scale(1) rotate(0deg)';
+        });
+    </script>
+
+    <!-- Additional Inline Styles -->
+    <style>
+        /* Dynamic theme support */
+        [data-theme="light"] {
+            --dark: #f0f0ff;
+            --light: #050510;
+        }
+
+        [data-theme="cyberpunk"] {
+            --dark: #050510;
+            --light: #f0f0ff;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .glitch {
+            position: relative;
+            animation: glitch 5s infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+
+            2% {
+                transform: translate(-2px, 2px);
+            }
+
+            4% {
+                transform: translate(-2px, -2px);
+            }
+
+            6% {
+                transform: translate(2px, 2px);
+            }
+
+            8% {
+                transform: translate(2px, -2px);
+            }
+
+            10% {
+                transform: translate(0);
+            }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--primary);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: var(--primary)
+            }
+        }
+        
+    </style>
+</body>
+
+</html>
